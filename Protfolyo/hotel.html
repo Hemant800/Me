@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Grand Hotel</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --gold: #c9a84c;
+            --gold-l: #e8c97e;
+            --gold-d: #a07830;
+            --dark: #1a120b;
+            --dark2: #2c1d0e;
+            --cream: #fdf8f0;
+            --cream2: #f5ede0;
+            --text: #3d2b1a;
+            --tl: #8a6a4a;
+            --white: #fff;
+            --grad: linear-gradient(135deg, #c9a84c, #e8c97e);
+            --sh: 0 15px 50px rgba(201, 168, 76, .2);
+            --r: 16px;
+            --f: 'Outfit', sans-serif;
+            --fs: 'Playfair Display', serif
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--f);
+            background: var(--cream);
+            color: var(--text)
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(26, 18, 11, .95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(201, 168, 76, .2);
+            padding: 0 60px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none
+        }
+
+        .nl span {
+            font-family: var(--fs);
+            font-size: 1.3rem;
+            color: var(--gold-l)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 0;
+            list-style: none
+        }
+
+        nav ul a {
+            padding: 8px 18px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, .7);
+            font-weight: 500;
+            font-size: .9rem;
+            transition: all .3s
+        }
+
+        nav ul a:hover {
+            color: var(--gold-l)
+        }
+
+        .nb {
+            background: var(--grad) !important;
+            color: var(--dark) !important;
+            padding: 10px 22px !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hbg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 30% 60%, rgba(201, 168, 76, .15) 0%, transparent 60%)
+        }
+
+        .hi {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 60px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2
+        }
+
+        .hsub {
+            font-size: .8rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: .3em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .hsub::before {
+            content: '';
+            flex: 0 0 30px;
+            height: 1px;
+            background: var(--gold)
+        }
+
+        .ht h1 {
+            font-family: var(--fs);
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 20px
+        }
+
+        .ht h1 span {
+            color: var(--gold-l)
+        }
+
+        .ht p {
+            color: rgba(255, 255, 255, .65);
+            line-height: 1.8;
+            margin-bottom: 36px
+        }
+
+        .hbtns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap
+        }
+
+        .bg {
+            padding: 14px 30px;
+            background: var(--grad);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 6px 25px rgba(201, 168, 76, .5)
+        }
+
+        .bg:hover {
+            transform: translateY(-3px)
+        }
+
+        .bgh {
+            padding: 14px 30px;
+            background: transparent;
+            color: var(--gold-l);
+            border: 1.5px solid rgba(201, 168, 76, .5);
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block
+        }
+
+        .bgh:hover {
+            border-color: var(--gold);
+            background: rgba(201, 168, 76, .1)
+        }
+
+        .hr2 {
+            display: flex;
+            flex-direction: column;
+            gap: 16px
+        }
+
+        .rp {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(201, 168, 76, .2);
+            border-radius: 20px;
+            overflow: hidden
+        }
+
+        .rpi {
+            height: 190px;
+            background: linear-gradient(135deg, #3d2b1a, #5c3d1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem
+        }
+
+        .rpi2 {
+            padding: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .rpi2 h4 {
+            font-family: var(--fs);
+            color: #fff;
+            font-size: 1rem
+        }
+
+        .rpi2 p {
+            color: rgba(255, 255, 255, .5);
+            font-size: .78rem;
+            margin-top: 3px
+        }
+
+        .rpr strong {
+            display: block;
+            font-family: var(--fs);
+            color: var(--gold-l);
+            font-size: 1.25rem
+        }
+
+        .rpr span {
+            font-size: .72rem;
+            color: rgba(255, 255, 255, .4)
+        }
+
+        .haw {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px
+        }
+
+        .awd {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(201, 168, 76, .15);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center
+        }
+
+        .awd .ai {
+            font-size: 1.5rem;
+            margin-bottom: 6px
+        }
+
+        .awd span {
+            font-size: .73rem;
+            color: rgba(255, 255, 255, .5)
+        }
+
+        .bb {
+            background: var(--cream2);
+            border-top: 3px solid var(--gold);
+            padding: 28px 60px
+        }
+
+        .bf {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr auto;
+            gap: 14px;
+            align-items: end
+        }
+
+        .bfl label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 700;
+            color: var(--tl);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            margin-bottom: 7px
+        }
+
+        .bfl input,
+        .bfl select {
+            width: 100%;
+            padding: 11px 14px;
+            background: #fff;
+            border: 1.5px solid rgba(201, 168, 76, .3);
+            border-radius: 9px;
+            font-family: var(--f);
+            font-size: .88rem;
+            color: var(--text);
+            outline: none;
+            transition: border .3s
+        }
+
+        .bfl input:focus,
+        .bfl select:focus {
+            border-color: var(--gold)
+        }
+
+        .sb {
+            padding: 11px 24px;
+            background: var(--grad);
+            color: var(--dark);
+            border: none;
+            border-radius: 9px;
+            font-family: var(--f);
+            font-size: .9rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(201, 168, 76, .4)
+        }
+
+        .sb:hover {
+            transform: translateY(-2px)
+        }
+
+        section {
+            padding: 90px 0
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px
+        }
+
+        .sh {
+            text-align: center;
+            margin-bottom: 55px
+        }
+
+        .ss {
+            font-size: .78rem;
+            color: var(--gold-d);
+            text-transform: uppercase;
+            letter-spacing: .25em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 10px
+        }
+
+        .ss::before,
+        .ss::after {
+            content: '';
+            flex: 0 0 22px;
+            height: 1px;
+            background: var(--gold-d)
+        }
+
+        .st {
+            font-family: var(--fs);
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            color: var(--dark);
+            margin-bottom: 10px
+        }
+
+        .st span {
+            color: var(--gold-d)
+        }
+
+        .sd {
+            color: var(--tl);
+            font-size: .95rem;
+            max-width: 540px;
+            margin: 0 auto
+        }
+
+        .gl {
+            width: 55px;
+            height: 2px;
+            background: var(--grad);
+            margin: 14px auto 0
+        }
+
+        .rg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px
+        }
+
+        .rc {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .06);
+            transition: all .3s;
+            border: 1px solid rgba(201, 168, 76, .1)
+        }
+
+        .rc:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--sh)
+        }
+
+        .rim {
+            height: 210px;
+            background: linear-gradient(135deg, #3d2b1a, #5c3d1e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            position: relative
+        }
+
+        .rbdg {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--grad);
+            color: var(--dark);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 700
+        }
+
+        .ri {
+            padding: 22px
+        }
+
+        .rm {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 10px;
+            font-size: .78rem;
+            color: var(--tl)
+        }
+
+        .ri h3 {
+            font-family: var(--fs);
+            font-size: 1.2rem;
+            margin-bottom: 7px
+        }
+
+        .ri p {
+            color: var(--tl);
+            font-size: .88rem;
+            line-height: 1.6;
+            margin-bottom: 18px
+        }
+
+        .rf {
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        .rpt strong {
+            display: block;
+            font-family: var(--fs);
+            font-size: 1.4rem;
+            color: var(--gold-d)
+        }
+
+        .rpt span {
+            font-size: .78rem;
+            color: var(--tl)
+        }
+
+        .brb {
+            padding: 9px 18px;
+            background: var(--dark);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: var(--f);
+            font-size: .83rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s
+        }
+
+        .brb:hover {
+            background: var(--gold-d);
+            transform: translateY(-2px)
+        }
+
+        .amenities {
+            background: var(--dark)
+        }
+
+        .ag {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .ac {
+            background: rgba(255, 255, 255, .05);
+            border: 1px solid rgba(201, 168, 76, .15);
+            border-radius: 14px;
+            padding: 26px 18px;
+            text-align: center;
+            transition: all .3s;
+            color: #fff
+        }
+
+        .ac:hover {
+            background: rgba(201, 168, 76, .08);
+            border-color: rgba(201, 168, 76, .4);
+            transform: translateY(-4px)
+        }
+
+        .aic {
+            font-size: 2.3rem;
+            margin-bottom: 12px
+        }
+
+        .ac h4 {
+            font-size: .93rem;
+            font-weight: 700;
+            margin-bottom: 7px
+        }
+
+        .ac p {
+            color: rgba(255, 255, 255, .5);
+            font-size: .78rem;
+            line-height: 1.5
+        }
+
+        .expg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .et h2 {
+            font-family: var(--fs);
+            font-size: 2.2rem;
+            margin-bottom: 18px;
+            color: var(--dark)
+        }
+
+        .et h2 span {
+            color: var(--gold-d)
+        }
+
+        .et p {
+            color: var(--tl);
+            line-height: 1.8;
+            margin-bottom: 24px
+        }
+
+        .ef {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px
+        }
+
+        .efc {
+            background: #fff;
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(201, 168, 76, .15);
+            transition: all .3s
+        }
+
+        .efc:hover {
+            border-color: var(--gold)
+        }
+
+        .efc .ei {
+            font-size: 1.3rem
+        }
+
+        .efc span {
+            font-size: .83rem;
+            font-weight: 600
+        }
+
+        .eimg {
+            background: linear-gradient(135deg, var(--dark), var(--dark2));
+            border-radius: 22px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8rem;
+            box-shadow: var(--sh)
+        }
+
+        .rvg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .rvc {
+            background: #fff;
+            border-radius: 14px;
+            padding: 26px;
+            border: 1px solid rgba(201, 168, 76, .15);
+            transition: all .3s
+        }
+
+        .rvc:hover {
+            box-shadow: var(--sh);
+            border-color: var(--gold)
+        }
+
+        .rvs {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 12px
+        }
+
+        .rvt {
+            color: var(--tl);
+            font-size: .88rem;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            font-style: italic
+        }
+
+        .rvr {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .rva {
+            width: 42px;
+            height: 42px;
+            background: var(--grad);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem
+        }
+
+        .rvi strong {
+            display: block;
+            font-size: .88rem
+        }
+
+        .rvi span {
+            font-size: .78rem;
+            color: var(--tl)
+        }
+
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, .6);
+            padding: 55px 0 22px
+        }
+
+        .ftop {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 60px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 36px;
+            margin-bottom: 36px
+        }
+
+        .fbl {
+            font-family: var(--fs);
+            color: var(--gold-l);
+            font-size: 1.3rem;
+            margin-bottom: 12px
+        }
+
+        .ftop p {
+            font-size: .88rem;
+            line-height: 1.7
+        }
+
+        .fc h5 {
+            color: var(--gold-l);
+            font-size: .88rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+            letter-spacing: .08em;
+            text-transform: uppercase
+        }
+
+        .fc ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .fc ul a {
+            color: rgba(255, 255, 255, .5);
+            text-decoration: none;
+            font-size: .83rem;
+            transition: color .3s
+        }
+
+        .fc ul a:hover {
+            color: var(--gold-l)
+        }
+
+        .fbot {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 22px 60px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .fbot p {
+            font-size: .8rem
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 26px;
+            left: 26px;
+            z-index: 100;
+            background: var(--grad);
+            color: var(--dark);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(201, 168, 76, .4)
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        @media(max-width:900px) {
+
+            .hi,
+            .rg,
+            .ag,
+            .expg,
+            .rvg,
+            .ftop {
+                grid-template-columns: 1fr
+            }
+
+            .bf {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .navbar {
+                padding: 0 20px
+            }
+
+            .container {
+                padding: 0 20px
+            }
+
+            .bb {
+                padding: 20px
+            }
+
+            .hi {
+                padding: 100px 20px 60px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="nl"><span>🏨 Royal Grand Hotel</span></a>
+        <ul>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#amenities">Amenities</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#booking" class="nb">Book Now</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hbg"></div>
+        <div class="hi">
+            <div class="ht">
+                <p class="hsub">Luxury Redefined</p>
+                <h1>Where <span>Elegance</span> Meets Unmatched Comfort</h1>
+                <p>Experience the pinnacle of luxury hospitality. Nestled in the heart of the city, we offer world-class
+                    rooms, gourmet dining, and personalised service that turns every stay into a cherished memory.</p>
+                <div class="hbtns">
+                    <a href="#booking" class="bg">🛎️ Book Your Stay</a>
+                    <a href="#rooms" class="bgh">Explore Rooms →</a>
+                </div>
+            </div>
+            <div class="hr2">
+                <div class="rp">
+                    <div class="rpi">🛏️</div>
+                    <div class="rpi2">
+                        <div>
+                            <h4>Presidential Suite</h4>
+                            <p>King bed · City view · 120 m²</p>
+                        </div>
+                        <div class="rpr"><strong>₹18,000</strong><span>/night</span></div>
+                    </div>
+                </div>
+                <div class="haw">
+                    <div class="awd">
+                        <div class="ai">🏆</div><span>Best Hotel 2024</span>
+                    </div>
+                    <div class="awd">
+                        <div class="ai">⭐</div><span>5-Star Rated</span>
+                    </div>
+                    <div class="awd">
+                        <div class="ai">🌍</div><span>10K+ Guests</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bb" id="booking">
+        <div class="bf">
+            <div class="bfl"><label>Check-In</label><input type="date" /></div>
+            <div class="bfl"><label>Check-Out</label><input type="date" /></div>
+            <div class="bfl"><label>Guests</label><select>
+                    <option>1 Guest</option>
+                    <option>2 Guests</option>
+                    <option>3 Guests</option>
+                    <option>4+</option>
+                </select></div>
+            <div class="bfl"><label>Room Type</label><select>
+                    <option>Any Room</option>
+                    <option>Standard</option>
+                    <option>Deluxe</option>
+                    <option>Suite</option>
+                    <option>Presidential</option>
+                </select></div>
+            <button class="sb" onclick="alert('✅ Booking confirmed! Confirmation sent to your email.')">🔍 Search &amp;
+                Book</button>
+        </div>
+    </div>
+
+    <section id="rooms" style="background:var(--cream)">
+        <div class="container">
+            <div class="sh">
+                <p class="ss">Stay With Us</p>
+                <h2 class="st">Luxurious <span>Rooms &amp; Suites</span></h2>
+                <p class="sd">Each room is a sanctuary of comfort — thoughtfully designed with premium furnishings and
+                    modern amenities.</p>
+                <div class="gl"></div>
+            </div>
+            <div class="rg">
+                <div class="rc">
+                    <div class="rim">🛏️<div class="rbdg">Popular</div>
+                    </div>
+                    <div class="ri">
+                        <div class="rm"><span>👥 2 Guests</span><span>📐 32 m²</span><span>🌆 City View</span></div>
+                        <h3>Deluxe Room</h3>
+                        <p>Elegantly furnished with plush king-size bed, rainfall shower, mini-bar, and stunning city
+                            views.</p>
+                        <div class="rf">
+                            <div class="rpt"><strong>₹6,500</strong><span>per night</span></div><button class="brb"
+                                onclick="alert('Room booked! Confirmation sent.')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="rc">
+                    <div class="rim">🏡<div class="rbdg">Best Value</div>
+                    </div>
+                    <div class="ri">
+                        <div class="rm"><span>👥 3 Guests</span><span>📐 55 m²</span><span>🌊 Pool View</span></div>
+                        <h3>Junior Suite</h3>
+                        <p>Spacious suite with separate living area, jacuzzi bathtub, butler service, and breathtaking
+                            pool views.</p>
+                        <div class="rf">
+                            <div class="rpt"><strong>₹10,000</strong><span>per night</span></div><button class="brb"
+                                onclick="alert('Room booked! Confirmation sent.')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="rc">
+                    <div class="rim">👑<div class="rbdg">Luxury</div>
+                    </div>
+                    <div class="ri">
+                        <div class="rm"><span>👥 4 Guests</span><span>📐 120 m²</span><span>🌅 Panoramic</span></div>
+                        <h3>Presidential Suite</h3>
+                        <p>Flagship suite featuring private terrace, private dining, personal butler, and panoramic
+                            views.</p>
+                        <div class="rf">
+                            <div class="rpt"><strong>₹18,000</strong><span>per night</span></div><button class="brb"
+                                onclick="alert('Room booked! Confirmation sent.')">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="amenities" id="amenities">
+        <div class="container">
+            <div class="sh">
+                <p class="ss" style="color:rgba(201,168,76,.7)">What We Offer</p>
+                <h2 class="st" style="color:#fff">World-Class <span style="color:var(--gold-l)">Amenities</span></h2>
+                <div class="gl"></div>
+            </div>
+            <div class="ag">
+                <div class="ac">
+                    <div class="aic">🏊</div>
+                    <h4>Infinity Pool</h4>
+                    <p>Rooftop pool with city skyline views.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">💆</div>
+                    <h4>Royal Spa</h4>
+                    <p>Ayurvedic &amp; international treatments.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">🍽️</div>
+                    <h4>Fine Dining</h4>
+                    <p>3 signature restaurants onsite.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">🏋️</div>
+                    <h4>Fitness Centre</h4>
+                    <p>State-of-the-art gym &amp; trainer.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">🎰</div>
+                    <h4>Conference Hall</h4>
+                    <p>Modern corporate event facilities.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">🚗</div>
+                    <h4>Valet Parking</h4>
+                    <p>Complimentary valet &amp; airport transfers.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">📶</div>
+                    <h4>Hi-Speed WiFi</h4>
+                    <p>Complimentary 1 Gbps internet.</p>
+                </div>
+                <div class="ac">
+                    <div class="aic">🍸</div>
+                    <h4>Rooftop Bar</h4>
+                    <p>Live music every Fri &amp; Sat evening.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" style="background:var(--cream2)">
+        <div class="container">
+            <div class="expg">
+                <div class="et">
+                    <h2>An Experience <span>Beyond Ordinary</span></h2>
+                    <p>Every detail is crafted to create unforgettable moments. From the moment you arrive, our
+                        dedicated team ensures every wish is fulfilled with warmth and elegance.</p>
+                    <div class="ef">
+                        <div class="efc"><span class="ei">🎁</span><span>Welcome amenities</span></div>
+                        <div class="efc"><span class="ei">🛎️</span><span>24/7 Concierge</span></div>
+                        <div class="efc"><span class="ei">🥐</span><span>Free Breakfast</span></div>
+                        <div class="efc"><span class="ei">✈️</span><span>Airport Transfers</span></div>
+                        <div class="efc"><span class="ei">👶</span><span>Kids Activities</span></div>
+                        <div class="efc"><span class="ei">🐾</span><span>Pet Friendly</span></div>
+                    </div>
+                </div>
+                <div class="eimg">🏨</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" style="background:var(--cream)">
+        <div class="container">
+            <div class="sh">
+                <p class="ss">Guest Stories</p>
+                <h2 class="st">What Our <span>Guests Say</span></h2>
+                <div class="gl"></div>
+            </div>
+            <div class="rvg">
+                <div class="rvc">
+                    <div class="rvs">⭐⭐⭐⭐⭐</div>
+                    <p class="rvt">"Absolutely stunning! The Presidential Suite was beyond expectations. Staff were
+                        incredibly attentive and food was exceptional."</p>
+                    <div class="rvr">
+                        <div class="rva">😊</div>
+                        <div class="rvi"><strong>Amit Sharma</strong><span>Mumbai · Business Traveller</span></div>
+                    </div>
+                </div>
+                <div class="rvc">
+                    <div class="rvs">⭐⭐⭐⭐⭐</div>
+                    <p class="rvt">"Celebrated our anniversary here and it was magical. The room décor, spa, and rooftop
+                        dinner were all perfect!"</p>
+                    <div class="rvr">
+                        <div class="rva">😍</div>
+                        <div class="rvi"><strong>Priya &amp; Rahul Jain</strong><span>Indore · Couple</span></div>
+                    </div>
+                </div>
+                <div class="rvc">
+                    <div class="rvs">⭐⭐⭐⭐⭐</div>
+                    <p class="rvt">"Best hotel in India! The infinity pool view is breathtaking. Service is 5-star all
+                        the way. Highly recommended!"</p>
+                    <div class="rvr">
+                        <div class="rva">💼</div>
+                        <div class="rvi"><strong>Rajesh Kapoor</strong><span>Delhi · Corporate Guest</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="ftop">
+            <div>
+                <p class="fbl">🏨 Royal Grand Hotel</p>
+                <p>Experience luxury, elegance, and warmth. We turn stays into lifetime memories.</p>
+            </div>
+            <div class="fc">
+                <h5>Explore</h5>
+                <ul>
+                    <li><a href="#">Rooms &amp; Suites</a></li>
+                    <li><a href="#">Dining</a></li>
+                    <li><a href="#">Spa &amp; Wellness</a></li>
+                    <li><a href="#">Events</a></li>
+                </ul>
+            </div>
+            <div class="fc">
+                <h5>Services</h5>
+                <ul>
+                    <li><a href="#">Airport Transfer</a></li>
+                    <li><a href="#">Room Service</a></li>
+                    <li><a href="#">Valet Parking</a></li>
+                    <li><a href="#">Concierge</a></li>
+                </ul>
+            </div>
+            <div class="fc">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="#">+91 731-5678900</a></li>
+                    <li><a href="#">stay@royalgrand.com</a></li>
+                    <li><a href="#">Indore, MP, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fbot">
+            <p>© 2024 Royal Grand Hotel. All rights reserved. | Project by Hemant Patidar</p>
+            <p style="color:var(--gold)">✨ Luxury is in the details</p>
+        </div>
+    </footer>
+
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+</body>
+
+</html>

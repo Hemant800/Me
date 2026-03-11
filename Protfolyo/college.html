@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UniManage – College Management Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --navy: #0f2356;
+            --navy2: #162d6e;
+            --orange: #f97316;
+            --orange-l: #fb923c;
+            --blue: #3b82f6;
+            --bg: #f1f5ff;
+            --bg2: #e8eeff;
+            --white: #fff;
+            --text: #1e293b;
+            --tl: #64748b;
+            --grad: linear-gradient(135deg, #0f2356, #162d6e);
+            --ograd: linear-gradient(135deg, #f97316, #fb923c);
+            --sh: 0 10px 40px rgba(15, 35, 86, .15);
+            --r: 14px;
+            --f: 'Outfit', sans-serif
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: var(--f);
+            background: var(--bg);
+            color: var(--text)
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 999;
+            background: rgba(15, 35, 86, .97);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            padding: 0 50px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .nl {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none
+        }
+
+        .li {
+            width: 38px;
+            height: 38px;
+            background: var(--ograd);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem
+        }
+
+        .lt {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .lt span {
+            color: var(--orange-l)
+        }
+
+        nav ul {
+            display: flex;
+            gap: 0;
+            list-style: none
+        }
+
+        nav ul a {
+            padding: 7px 16px;
+            text-decoration: none;
+            color: rgba(255, 255, 255, .7);
+            font-weight: 500;
+            font-size: .88rem;
+            transition: all .3s;
+            border-radius: 7px
+        }
+
+        nav ul a:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, .08)
+        }
+
+        .portal-btn {
+            background: var(--ograd) !important;
+            color: #fff !important;
+            padding: 9px 20px !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important
+        }
+
+        .hero {
+            min-height: 100vh;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 68px
+        }
+
+        .hbg {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 40%, rgba(59, 130, 246, .2) 0%, transparent 60%)
+        }
+
+        .hpat {
+            position: absolute;
+            inset: 0;
+            opacity: .04;
+            background-image: repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 0, transparent 40px), repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 0, transparent 40px)
+        }
+
+        .hi {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+            position: relative;
+            z-index: 2
+        }
+
+        .htag {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(249, 115, 22, .15);
+            border: 1px solid rgba(249, 115, 22, .3);
+            color: var(--orange-l);
+            padding: 5px 14px;
+            border-radius: 25px;
+            font-size: .8rem;
+            font-weight: 600;
+            margin-bottom: 18px
+        }
+
+        .ht h1 {
+            font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 18px
+        }
+
+        .ht h1 span {
+            color: var(--orange-l)
+        }
+
+        .ht p {
+            color: rgba(255, 255, 255, .7);
+            line-height: 1.8;
+            font-size: 1rem;
+            margin-bottom: 32px
+        }
+
+        .hbtns {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap
+        }
+
+        .bo {
+            padding: 13px 28px;
+            background: var(--ograd);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 5px 20px rgba(249, 115, 22, .45)
+        }
+
+        .bo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, .55)
+        }
+
+        .boo {
+            padding: 13px 28px;
+            background: transparent;
+            color: rgba(255, 255, 255, .85);
+            border: 1.5px solid rgba(255, 255, 255, .3);
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-block
+        }
+
+        .boo:hover {
+            background: rgba(255, 255, 255, .1);
+            border-color: rgba(255, 255, 255, .6)
+        }
+
+        .hstats {
+            display: flex;
+            gap: 28px;
+            margin-top: 36px
+        }
+
+        .hst {
+            text-align: center
+        }
+
+        .hst strong {
+            display: block;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: var(--orange-l)
+        }
+
+        .hst span {
+            font-size: .78rem;
+            color: rgba(255, 255, 255, .55)
+        }
+
+        .hr2 .dash-card {
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 18px;
+            backdrop-filter: blur(10px);
+            overflow: hidden
+        }
+
+        .dash-head {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .dash-head h4 {
+            color: #fff;
+            font-size: .95rem;
+            font-weight: 700
+        }
+
+        .dash-head span {
+            font-size: .75rem;
+            color: rgba(255, 255, 255, .4)
+        }
+
+        .dash-items {
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px
+        }
+
+        .di {
+            background: rgba(255, 255, 255, .05);
+            border-radius: 10px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .di .dico {
+            font-size: 1.3rem
+        }
+
+        .di .dit strong {
+            display: block;
+            font-size: .85rem;
+            color: rgba(255, 255, 255, .85)
+        }
+
+        .di .dit span {
+            font-size: .73rem;
+            color: rgba(255, 255, 255, .4)
+        }
+
+        .di .dist {
+            font-size: .73rem;
+            padding: 3px 9px;
+            border-radius: 15px;
+            font-weight: 700;
+            margin-left: auto
+        }
+
+        .dist-g {
+            background: rgba(34, 197, 94, .15);
+            color: #4ade80
+        }
+
+        .dist-b {
+            background: rgba(59, 130, 246, .15);
+            color: #93c5fd
+        }
+
+        .dist-o {
+            background: rgba(249, 115, 22, .15);
+            color: var(--orange-l)
+        }
+
+        section {
+            padding: 90px 0
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px
+        }
+
+        .sh {
+            text-align: center;
+            margin-bottom: 55px
+        }
+
+        .stag {
+            display: inline-block;
+            background: rgba(15, 35, 86, .08);
+            color: var(--navy);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-bottom: 10px
+        }
+
+        .stit {
+            font-size: clamp(1.7rem, 3vw, 2.4rem);
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px
+        }
+
+        .stit span {
+            color: var(--orange)
+        }
+
+        .sdesc {
+            color: var(--tl);
+            font-size: .93rem;
+            max-width: 540px;
+            margin: 0 auto
+        }
+
+        .ul {
+            width: 48px;
+            height: 4px;
+            background: var(--ograd);
+            border-radius: 2px;
+            margin: 14px auto 0
+        }
+
+        .depts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px
+        }
+
+        .dc {
+            background: var(--white);
+            border-radius: var(--r);
+            padding: 28px 22px;
+            text-align: center;
+            border: 1px solid rgba(15, 35, 86, .08);
+            transition: all .3s;
+            cursor: default
+        }
+
+        .dc:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--sh);
+            border-color: rgba(15, 35, 86, .2)
+        }
+
+        .dic {
+            width: 66px;
+            height: 66px;
+            border-radius: 18px;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            margin: 0 auto 16px
+        }
+
+        .dc h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 7px;
+            color: var(--navy)
+        }
+
+        .dc p {
+            color: var(--tl);
+            font-size: .84rem;
+            line-height: 1.6;
+            margin-bottom: 14px
+        }
+
+        .dc .seats {
+            font-size: .78rem;
+            background: var(--bg);
+            color: var(--navy);
+            padding: 3px 10px;
+            border-radius: 12px;
+            display: inline-block;
+            font-weight: 600
+        }
+
+        .notices {
+            background: var(--navy)
+        }
+
+        .ntg {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 50px;
+            align-items: start
+        }
+
+        .nt h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 14px
+        }
+
+        .nt h2 span {
+            color: var(--orange-l)
+        }
+
+        .nt p {
+            color: rgba(255, 255, 255, .65);
+            line-height: 1.7;
+            margin-bottom: 24px
+        }
+
+        .qt {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .qi {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .qi .qico {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--ograd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+            flex-shrink: 0
+        }
+
+        .qi span {
+            color: rgba(255, 255, 255, .8);
+            font-size: .88rem
+        }
+
+        .notice-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .nitem {
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all .3s
+        }
+
+        .nitem:hover {
+            background: rgba(255, 255, 255, .09);
+            border-color: rgba(249, 115, 22, .3)
+        }
+
+        .ndate {
+            background: var(--ograd);
+            color: #fff;
+            border-radius: 10px;
+            padding: 8px 10px;
+            text-align: center;
+            min-width: 50px
+        }
+
+        .ndate strong {
+            display: block;
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1
+        }
+
+        .ndate span {
+            font-size: .65rem;
+            font-weight: 600
+        }
+
+        .ntext h4 {
+            font-size: .9rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px
+        }
+
+        .ntext p {
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .55);
+            line-height: 1.5
+        }
+
+        .nbdg {
+            font-size: .7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-left: auto;
+            white-space: nowrap
+        }
+
+        .nbdg-e {
+            background: rgba(239, 68, 68, .15);
+            color: #f87171
+        }
+
+        .nbdg-n {
+            background: rgba(34, 197, 94, .15);
+            color: #4ade80
+        }
+
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px
+        }
+
+        .fc {
+            background: var(--white);
+            border-radius: var(--r);
+            overflow: hidden;
+            border: 1px solid rgba(15, 35, 86, .08);
+            transition: all .3s
+        }
+
+        .fc:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--sh)
+        }
+
+        .fimg {
+            height: 160px;
+            background: var(--grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem
+        }
+
+        .fi {
+            padding: 18px
+        }
+
+        .fi h4 {
+            font-size: .95rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--navy)
+        }
+
+        .fi .fdep {
+            font-size: .78rem;
+            color: var(--orange);
+            font-weight: 600;
+            margin-bottom: 10px
+        }
+
+        .fi .frate {
+            font-size: .8rem;
+            color: #f59e0b
+        }
+
+        .admissions {
+            background: var(--bg2)
+        }
+
+        .admg {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center
+        }
+
+        .admt h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 14px
+        }
+
+        .admt h2 span {
+            color: var(--orange)
+        }
+
+        .admt p {
+            color: var(--tl);
+            line-height: 1.7;
+            margin-bottom: 22px
+        }
+
+        .adsteps {
+            display: flex;
+            flex-direction: column;
+            gap: 14px
+        }
+
+        .ads {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 14px 18px;
+            border: 1px solid rgba(15, 35, 86, .08);
+            transition: all .3s
+        }
+
+        .ads:hover {
+            border-color: var(--orange);
+            box-shadow: 0 4px 15px rgba(249, 115, 22, .1)
+        }
+
+        .asn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--grad);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: .9rem;
+            flex-shrink: 0
+        }
+
+        .ast strong {
+            display: block;
+            font-size: .88rem;
+            font-weight: 700;
+            color: var(--navy)
+        }
+
+        .ast span {
+            font-size: .78rem;
+            color: var(--tl)
+        }
+
+        .aform {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: var(--sh);
+            border: 1px solid rgba(15, 35, 86, .08)
+        }
+
+        .aform h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 22px
+        }
+
+        .ff {
+            margin-bottom: 14px
+        }
+
+        .ff label {
+            display: block;
+            font-size: .8rem;
+            font-weight: 700;
+            color: var(--tl);
+            text-transform: uppercase;
+            letter-spacing: .07em;
+            margin-bottom: 7px
+        }
+
+        .ff input,
+        .ff select,
+        .ff textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: var(--bg);
+            border: 1.5px solid rgba(15, 35, 86, .1);
+            border-radius: 9px;
+            font-family: var(--f);
+            font-size: .88rem;
+            color: var(--text);
+            outline: none;
+            transition: border .3s
+        }
+
+        .ff input:focus,
+        .ff select:focus,
+        .ff textarea:focus {
+            border-color: var(--orange)
+        }
+
+        .ff select option {
+            background: #fff
+        }
+
+        .ff textarea {
+            resize: none
+        }
+
+        .frow {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .abtn {
+            width: 100%;
+            padding: 13px;
+            background: var(--grad);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            box-shadow: 0 5px 20px rgba(15, 35, 86, .3)
+        }
+
+        .abtn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(15, 35, 86, .4)
+        }
+
+        footer {
+            background: var(--navy);
+            color: rgba(255, 255, 255, .6);
+            padding: 55px 0 22px
+        }
+
+        .ftop {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 36px;
+            margin-bottom: 36px
+        }
+
+        .fbl {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px
+        }
+
+        .fbl .li {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            font-size: 1rem
+        }
+
+        .fbl span {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .ftop>div>p {
+            font-size: .86rem;
+            line-height: 1.7
+        }
+
+        .fcol h5 {
+            color: rgba(255, 255, 255, .9);
+            font-size: .85rem;
+            font-weight: 700;
+            margin-bottom: 13px;
+            text-transform: uppercase;
+            letter-spacing: .08em
+        }
+
+        .fcol ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px
+        }
+
+        .fcol ul a {
+            color: rgba(255, 255, 255, .48);
+            text-decoration: none;
+            font-size: .82rem;
+            transition: color .3s
+        }
+
+        .fcol ul a:hover {
+            color: var(--orange-l)
+        }
+
+        .fbot {
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            padding: 20px 50px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px
+        }
+
+        .fbot p {
+            font-size: .78rem
+        }
+
+        .back-btn {
+            position: fixed;
+            bottom: 26px;
+            left: 26px;
+            z-index: 100;
+            background: var(--ograd);
+            color: #fff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-family: var(--f);
+            font-size: .83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 15px rgba(249, 115, 22, .4)
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px)
+        }
+
+        @media(max-width:900px) {
+
+            .hi,
+            .depts-grid,
+            .ntg,
+            .faculty-grid,
+            .admg,
+            .ftop {
+                grid-template-columns: 1fr
+            }
+
+            .navbar {
+                padding: 0 18px
+            }
+
+            .container {
+                padding: 0 18px
+            }
+
+            .hi {
+                padding: 80px 18px 50px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="nl">
+            <div class="li">🎓</div>
+            <span class="lt">Uni<span>Manage</span></span>
+        </a>
+        <ul>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#notices">Notices</a></li>
+            <li><a href="#faculty">Faculty</a></li>
+            <li><a href="#admissions">Admissions</a></li>
+            <li><a href="#admissions" class="portal-btn">Apply Now</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hbg"></div>
+        <div class="hpat"></div>
+        <div class="hi">
+            <div class="ht">
+                <div class="htag">🏆 NAAC A++ Accredited University</div>
+                <h1>Welcome to <span>UniManage</span> College Portal</h1>
+                <p>Your complete college management solution — manage admissions, attend classes, track results, and
+                    stay connected with faculty all in one place.</p>
+                <div class="hbtns">
+                    <a href="#admissions" class="bo">📋 Apply for Admission</a>
+                    <a href="#departments" class="boo">Explore Departments →</a>
+                </div>
+                <div class="hstats">
+                    <div class="hst"><strong>25+</strong><span>Departments</span></div>
+                    <div class="hst"><strong>8,000+</strong><span>Students</span></div>
+                    <div class="hst"><strong>300+</strong><span>Faculty</span></div>
+                    <div class="hst"><strong>98%</strong><span>Placement</span></div>
+                </div>
+            </div>
+            <div class="hr2">
+                <div class="dash-card">
+                    <div class="dash-head">
+                        <h4>📊 Student Dashboard</h4><span>AY 2024-25</span>
+                    </div>
+                    <div class="dash-items">
+                        <div class="di"><span class="dico">📅</span>
+                            <div class="dit"><strong>Today's Classes</strong><span>Mathematics, Physics, Lab</span>
+                            </div><span class="dist dist-g">3 Today</span>
+                        </div>
+                        <div class="di"><span class="dico">📝</span>
+                            <div class="dit"><strong>Assignments Due</strong><span>Web Dev — Tomorrow</span></div><span
+                                class="dist dist-o">Pending</span>
+                        </div>
+                        <div class="di"><span class="dico">🏆</span>
+                            <div class="dit"><strong>Semester Result</strong><span>Sem 4 — Published</span></div><span
+                                class="dist dist-b">View</span>
+                        </div>
+                        <div class="di"><span class="dico">💳</span>
+                            <div class="dit"><strong>Fee Payment</strong><span>Next due: April 1</span></div><span
+                                class="dist dist-g">Paid</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPARTMENTS -->
+    <section id="departments" style="background:var(--bg)">
+        <div class="container">
+            <div class="sh">
+                <span class="stag">Academic Excellence</span>
+                <h2 class="stit">Our <span>Departments</span></h2>
+                <p class="sdesc">Choose from a wide range of undergraduate and postgraduate programs across diverse
+                    disciplines.</p>
+                <div class="ul"></div>
+            </div>
+            <div class="depts-grid">
+                <div class="dc">
+                    <div class="dic">💻</div>
+                    <h3>Computer Science</h3>
+                    <p>B.Tech, M.Tech, BCA, MCA with specializations in AI, ML, and Cybersecurity.</p><span
+                        class="seats">Seats: 180 · 4 Years</span>
+                </div>
+                <div class="dc">
+                    <div class="dic">⚡</div>
+                    <h3>Electrical Engineering</h3>
+                    <p>B.Tech in Electrical & Electronics with modern lab infrastructure.</p><span class="seats">Seats:
+                        120 · 4 Years</span>
+                </div>
+                <div class="dc">
+                    <div class="dic">🔬</div>
+                    <h3>Science (BSc/MSc)</h3>
+                    <p>Physics, Chemistry, Biology, Mathematics with research opportunities.</p><span
+                        class="seats">Seats: 200 · 3 Years</span>
+                </div>
+                <div class="dc">
+                    <div class="dic">💰</div>
+                    <h3>Commerce & Finance</h3>
+                    <p>B.Com, MBA, CA coaching with industry-focused curriculum.</p><span class="seats">Seats: 160 · 3
+                        Years</span>
+                </div>
+                <div class="dc">
+                    <div class="dic">⚖️</div>
+                    <h3>Law</h3>
+                    <p>5-year integrated BA LLB program with moot court facility.</p><span class="seats">Seats: 60 · 5
+                        Years</span>
+                </div>
+                <div class="dc">
+                    <div class="dic">🏗️</div>
+                    <h3>Civil Engineering</h3>
+                    <p>B.Tech Civil with structural design, surveying, and autocad labs.</p><span class="seats">Seats:
+                        120 · 4 Years</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTICES -->
+    <section class="notices" id="notices">
+        <div class="container">
+            <div class="ntg">
+                <div class="nt">
+                    <h2>Important <span>Notices</span> &amp; Updates</h2>
+                    <p>Stay updated with the latest announcements, exam schedules, and event notifications from the
+                        college administration.</p>
+                    <div class="qt">
+                        <div class="qi">
+                            <div class="qico">✓</div><span>Exam schedules published in advance</span>
+                        </div>
+                        <div class="qi">
+                            <div class="qico">✓</div><span>SMS &amp; email alerts for all notices</span>
+                        </div>
+                        <div class="qi">
+                            <div class="qico">✓</div><span>Online attendance tracking</span>
+                        </div>
+                        <div class="qi">
+                            <div class="qico">✓</div><span>Result access on student portal</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="notice-list">
+                    <div class="nitem">
+                        <div class="ndate"><strong>15</strong><span>MAR</span></div>
+                        <div class="ntext">
+                            <h4>Semester End Exam – Timetable Released</h4>
+                            <p>April 2025 semester exams timetable has been published. Check the student portal.</p>
+                        </div><span class="nbdg nbdg-e">Urgent</span>
+                    </div>
+                    <div class="nitem">
+                        <div class="ndate"><strong>10</strong><span>MAR</span></div>
+                        <div class="ntext">
+                            <h4>Annual Sports Meet – Registration Open</h4>
+                            <p>Register for the inter-college sports meet before March 25. Prizes worth ₹50,000.</p>
+                        </div><span class="nbdg nbdg-n">New</span>
+                    </div>
+                    <div class="nitem">
+                        <div class="ndate"><strong>05</strong><span>MAR</span></div>
+                        <div class="ntext">
+                            <h4>Campus Placement Drive – TCS &amp; Wipro</h4>
+                            <p>B.Tech final year students must register by March 12 for campus placement drive.</p>
+                        </div><span class="nbdg nbdg-e">Urgent</span>
+                    </div>
+                    <div class="nitem">
+                        <div class="ndate"><strong>01</strong><span>MAR</span></div>
+                        <div class="ntext">
+                            <h4>Scholarship Applications 2025-26 Open</h4>
+                            <p>Merit and need-based scholarship applications are now open. Last date April 30.</p>
+                        </div><span class="nbdg nbdg-n">New</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACULTY -->
+    <section id="faculty" style="background:var(--bg)">
+        <div class="container">
+            <div class="sh">
+                <span class="stag">Our Team</span>
+                <h2 class="stit">Expert <span>Faculty</span></h2>
+                <p class="sdesc">Learn from the best — our faculty includes PhD scholars, industry veterans, and
+                    award-winning researchers.</p>
+                <div class="ul"></div>
+            </div>
+            <div class="faculty-grid">
+                <div class="fc">
+                    <div class="fimg">👨‍🏫</div>
+                    <div class="fi">
+                        <h4>Dr. A.K. Sharma</h4>
+                        <p class="fdep">Computer Science (HOD)</p>
+                        <p class="frate">⭐⭐⭐⭐⭐ · 22 yrs exp.</p>
+                    </div>
+                </div>
+                <div class="fc">
+                    <div class="fimg">👩‍🏫</div>
+                    <div class="fi">
+                        <h4>Prof. Sunita Jain</h4>
+                        <p class="fdep">Mathematics</p>
+                        <p class="frate">⭐⭐⭐⭐⭐ · 18 yrs exp.</p>
+                    </div>
+                </div>
+                <div class="fc">
+                    <div class="fimg">👨‍🏫</div>
+                    <div class="fi">
+                        <h4>Dr. Ravi Patel</h4>
+                        <p class="fdep">Electrical Engineering</p>
+                        <p class="frate">⭐⭐⭐⭐⭐ · 15 yrs exp.</p>
+                    </div>
+                </div>
+                <div class="fc">
+                    <div class="fimg">👩‍🏫</div>
+                    <div class="fi">
+                        <h4>Dr. Meera Singh</h4>
+                        <p class="fdep">Commerce &amp; Finance</p>
+                        <p class="frate">⭐⭐⭐⭐⭐ · 20 yrs exp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section class="admissions" id="admissions">
+        <div class="container">
+            <div class="admg">
+                <div class="admt">
+                    <h2>Admissions <span>2025-26</span> Open!</h2>
+                    <p>Join India's top-ranked university and shape your future. Our seamless online admission process
+                        takes just 10 minutes.</p>
+                    <div class="adsteps">
+                        <div class="ads">
+                            <div class="asn">1</div>
+                            <div class="ast"><strong>Fill Online Application</strong><span>Register &amp; complete the
+                                    form</span></div>
+                        </div>
+                        <div class="ads">
+                            <div class="asn">2</div>
+                            <div class="ast"><strong>Upload Documents</strong><span>10th, 12th marksheets, ID
+                                    proof</span></div>
+                        </div>
+                        <div class="ads">
+                            <div class="asn">3</div>
+                            <div class="ast"><strong>Pay Application Fee</strong><span>₹500 via UPI/Net Banking</span>
+                            </div>
+                        </div>
+                        <div class="ads">
+                            <div class="asn">4</div>
+                            <div class="ast"><strong>Merit-Based Selection</strong><span>Results within 7 working
+                                    days</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="aform">
+                    <h3>🎓 Apply for Admission</h3>
+                    <div class="frow">
+                        <div class="ff"><label>First Name</label><input type="text" placeholder="Hemant" /></div>
+                        <div class="ff"><label>Last Name</label><input type="text" placeholder="Patidar" /></div>
+                    </div>
+                    <div class="ff"><label>Email</label><input type="email" placeholder="hemant@email.com" /></div>
+                    <div class="ff"><label>Phone</label><input type="tel" placeholder="+91 98765 43210" /></div>
+                    <div class="ff"><label>Department</label>
+                        <select>
+                            <option>-- Select Department --</option>
+                            <option>Computer Science (B.Tech)</option>
+                            <option>Electrical Engineering (B.Tech)</option>
+                            <option>Science (B.Sc)</option>
+                            <option>Commerce (B.Com)</option>
+                            <option>Law (BA LLB)</option>
+                        </select>
+                    </div>
+                    <div class="ff"><label>12th Percentage</label><input type="text" placeholder="e.g. 85.5%" /></div>
+                    <button class="abtn"
+                        onclick="alert('✅ Application submitted! Your application ID is UNI-2025-4821. Check your email for confirmation.')">Submit
+                        Application →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="ftop">
+            <div>
+                <div class="fbl">
+                    <div class="li">🎓</div><span>UniManage College</span>
+                </div>
+                <p>Empowering students with knowledge, skills, and values for a better tomorrow. NAAC A++ accredited
+                    institution.</p>
+            </div>
+            <div class="fcol">
+                <h5>Academics</h5>
+                <ul>
+                    <li><a href="#">Departments</a></li>
+                    <li><a href="#">Faculty</a></li>
+                    <li><a href="#">Research</a></li>
+                    <li><a href="#">Library</a></li>
+                </ul>
+            </div>
+            <div class="fcol">
+                <h5>Student Zone</h5>
+                <ul>
+                    <li><a href="#">Student Portal</a></li>
+                    <li><a href="#">Exam Results</a></li>
+                    <li><a href="#">Scholarships</a></li>
+                    <li><a href="#">Hostel</a></li>
+                </ul>
+            </div>
+            <div class="fcol">
+                <h5>Contact</h5>
+                <ul>
+                    <li><a href="#">+91 731-9876543</a></li>
+                    <li><a href="#">info@unimanage.edu</a></li>
+                    <li><a href="#">Indore, MP – 452001</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fbot">
+            <p>© 2024 UniManage College. All rights reserved. | Project by Hemant Patidar</p>
+            <p style="color:var(--orange-l)">🎓 Knowledge is Power</p>
+        </div>
+    </footer>
+
+    <a href="index.html" class="back-btn">← Back to Portfolio</a>
+</body>
+
+</html>
